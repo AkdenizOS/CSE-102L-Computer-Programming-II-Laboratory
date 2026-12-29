@@ -1,0 +1,65 @@
+<header class="lesson-head">
+  <span class="chip chip--final">Final</span>
+  <a href="../exams/archive/b24/quiz02.pdf">Quiz 02 · Üretim hattı</a> · <a href="../resources/course-outline.pdf">Ders planı</a>
+  <h1>Liste, yığın ve kuyruk</h1>
+  <p class="lead">Aynı iki siparişi farklı uçlardan çıkar. Lab 10’daki veri yapılarını Quiz 02’nin üretim hattına uygula.</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="secim" data-min="3">
+  <h2>Hangi sipariş önce çıkar?</h2>
+  <p>A siparişi B’den önce geldi. Üretim geliş sırasını koruyacaksa önce A işlenir. Son eklemeyi geri almak istiyorsan B gerekir.</p>
+  <div class="box box--intuition">Kuyruk (queue) için burada ilk giren ilk çıkar (FIFO), yığın (stack) için son giren ilk çıkar (LIFO) kuralını seçiyoruz.</div>
+  <div class="box box--rule">Bir Deque üzerinde sona ekle. Kuyruk için baştan, yığın için sondan çıkar. Öncelik kuyruğunda ise sırayı karşılaştırma kuralı belirler.</div>
+  <div class="quiz" id="koleksiyonlar-q1">
+    <p class="quiz__q">A ardından B eklenen bir yığında ilk çıkarılan hangisi?</p>
+    <button class="quiz__opt" data-correct>B<span class="why">En son B eklendi.</span></button>
+    <button class="quiz__opt">A<span class="why">Bu FIFO sırasıdır.</span></button>
+  </div>
+</section>
+<section class="lsec" id="uclar" data-min="4">
+  <h2>İki sırayı yan yana izle</h2>
+  <p>Solda kuyruğun başı, sağda yığının tepesi var. A ve B eklendikten sonra bir öğe çıkar, C ekle ve tekrar çıkar. İkinci çıkışta iki yapıdan hangisi B verir?</p>
+  <div class="box box--example">Java’da ArrayDeque ile iki ayrı yapı oluştur. pollFirst ve pollLast boş yapıda null döndürür.</div>
+  <pre><code>Deque&lt;String&gt; orders = new ArrayDeque&lt;&gt;();
+orders.addLast(&quot;A&quot;);
+orders.addLast(&quot;B&quot;);
+String next = orders.pollFirst();</code></pre>
+  <div id="koleksiyonlar-iz"></div>
+</section>
+<section class="lsec" id="maliyet" data-min="3">
+  <h2>Neden her defasında sıfırıncı indeks pahalı?</h2>
+  <p><a href="../assignments/labs/2023/lab-10/Lab10_20220808005.java">Lab 10 kodunda</a> dizi tabanlı ve bağlı listeler yer alır. Dizi tabanlı listede ilk eleman silinirse kalanlar boşluğu kapatır.</p>
+  <div class="box box--trap">n öğenin baştan tek tek silinmesi $(n-1)+(n-2)+…+1$ kaydırma gerektirir. Tek silmenin maliyeti ile tüm listeyi boşaltmanın maliyetini ayır.</div>
+  <p>Dört öğe için 3, 2 ve 1 kaydırma gerekir. Toplam $n(n-1)/2$ olur. ArrayDeque baş indeksini ilerleterek bu kaydırmaları önler.</p>
+  <div class="quiz" id="koleksiyonlar-q2">
+    <p class="quiz__q">Beş öğeli ArrayList üzerinde remove(0) kaç öğeyi kaydırır?</p>
+    <button class="quiz__opt">5<span class="why">Silinen öğe taşınmaz.</span></button>
+    <button class="quiz__opt" data-correct>4<span class="why">Silinenin sağında dört öğe var.</span></button>
+  </div>
+</section>
+</article>
+<script>
+(() => {
+  const frames = [];
+  const queue = [], stack = [];
+  for (const order of ["A", "B", null, "C", null]) {
+    let caption;
+    if (order) {
+      queue.push(order);
+      stack.push(order);
+      caption = order + " iki yapının da sağına eklendi.";
+    } else {
+      caption = "Kuyruktan " + queue.shift() + ", yığından " + stack.pop() + " çıktı.";
+    }
+    frames.push({state: "Kuyruk [" + queue.join(", ") + "] · Yığın [" + stack.join(", ") + "]", caption});
+  }
+  Lab.stepper(document.getElementById("koleksiyonlar-iz"), {
+    title: "İki sırayı yan yana izle",
+    frames,
+    render(frame, index, stage) {
+      stage.style.color = "var(--accent)";
+      stage.textContent = frame.state;
+    }
+  });
+})();
+</script>

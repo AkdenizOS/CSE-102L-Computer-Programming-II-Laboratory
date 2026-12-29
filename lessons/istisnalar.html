@@ -1,0 +1,42 @@
+<header class="lesson-head">
+  <span class="chip chip--vize">Vize</span>
+  <a href="../assignments/homework/hw05/task.pdf">HW 05 · Party</a> · <a href="../resources/course-outline.pdf">Ders planı</a>
+  <h1>İstisnalar ve tutarlı durum</h1>
+  <p class="lead">Sekiz kişilik gruba dokuzuncu karakter katılmak istiyor. Ekleme başarısız olduğunda karakterin alanları ne göstermeli?</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="kosul" data-min="3">
+  <h2>İki başarısızlığı ayır</h2>
+  <p>Karakter zaten bir gruptaysa joinParty çağrısı AlreadyInPartyException fırlatır. Boştaysa hedef grubun kapasitesi sınanır.</p>
+  <div class="box box--intuition">İlk kontrol karaktere, kapasite kontrolü gruba aittir. Sekiz üyede $8+1&gt;8$ olduğu için ekleme reddedilir.</div>
+  <div class="box box--rule">HW 05’te her iki hata da Exception sınıfından doğrudan türetilir. Denetlenen istisnayı (checked exception) yakala veya throws ile bildir.</div>
+  <div class="quiz" id="istisnalar-q1">
+    <p class="quiz__q">Java’da bir istisna nesnesini hangi anahtar sözcük fırlatır?</p>
+    <button class="quiz__opt">throws<span class="why">throws metot bildirimindeki olası hataları listeler.</span></button>
+    <button class="quiz__opt" data-correct>throw<span class="why">throw ifadesi nesneyi fırlatır.</span></button>
+  </div>
+</section>
+<section class="lsec" id="sira" data-min="4">
+  <h2>Başarıdan sonra işaretle</h2>
+  <p>Bir gruba eklenmeyi dosyaya kayıt gibi düşün. İşlem tamamlanmadan başarı bilgisi yazılırsa iki nesnenin kayıtları çelişir.</p>
+  <div class="box box--example">Aşağıdaki akışta ekleme hata verirse iki atama da atlanır.</div>
+  <pre><code>try {
+    target.addCharacter(this);
+    this.party = target;
+    this.inParty = true;
+} catch (PartyLimitReachedException e) {
+    System.out.println(e.getMessage());
+}</code></pre>
+</section>
+<section class="lsec" id="hata" data-min="3">
+  <h2>Sınır testini kur</h2>
+  <p>Yedi üyeli gruba bir karakter ekle. Ardından aynı karakterle tekrar dene. Son olarak başka bir karakterle dene.</p>
+  <div class="box box--trap">Aynı karakterin ikinci denemesi kapasiteyi ölçmez. Üyelik kontrolü daha erken devreye girer.</div>
+  <p>Son denemede yeni karakterin grubu null, üyeliği false ve hedefin üye sayısı 8 kalmalı. Üç koşulu birlikte sına.</p>
+  <div class="quiz" id="istisnalar-q2">
+    <p class="quiz__q">Boştaki karakterin eklenmesi kapasite hatası verirse inParty ne olmalı?</p>
+    <button class="quiz__opt" data-correct>false<span class="why">Üyelik başlamadı.</span></button>
+    <button class="quiz__opt">true<span class="why">Bu değer başarısız eklemeyi başarılı gösterir.</span></button>
+  </div>
+</section>
+</article>

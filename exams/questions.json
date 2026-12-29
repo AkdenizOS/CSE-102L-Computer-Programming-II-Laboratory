@@ -1,0 +1,377 @@
+{
+  "version": 2,
+  "groups": [
+    {
+      "id": "quiz",
+      "title": "B24 kısa sınavları",
+      "exam": "quiz"
+    },
+    {
+      "id": "alistirma",
+      "title": "Alıştırmalar",
+      "exam": "practice",
+      "note": "Ders kaynaklarından hazırlanan özgün sorular."
+    }
+  ],
+  "topics": [
+    {
+      "id": "uml",
+      "lesson": "uml",
+      "title": "UML’den Java sınıfına"
+    },
+    {
+      "id": "araclar",
+      "lesson": "araclar",
+      "title": "Kalıtım ve arayüzler"
+    },
+    {
+      "id": "istisnalar",
+      "lesson": "istisnalar",
+      "title": "İstisnalar ve tutarlı durum"
+    },
+    {
+      "id": "ozyineleme",
+      "lesson": "ozyineleme",
+      "title": "Özyineleme ve faktöriyel"
+    },
+    {
+      "id": "generics",
+      "lesson": "generics",
+      "title": "Tür sınırlarıyla envanter"
+    },
+    {
+      "id": "koleksiyonlar",
+      "lesson": "koleksiyonlar",
+      "title": "Liste, yığın ve kuyruk"
+    },
+    {
+      "id": "kelime-sayimi",
+      "lesson": "kelime-sayimi",
+      "title": "TreeMap ile kelime sayımı"
+    }
+  ],
+  "papers": [
+    {
+      "id": "b24-quiz01",
+      "title": "B24 · Quiz 01 · Alışveriş sepeti ve ödeme",
+      "term": "B24",
+      "exam": "quiz",
+      "file": "exams/archive/b24/quiz01.pdf",
+      "solutionFile": "exams/archive/b24/Quiz01_20220808005.java",
+      "note": "Java dosyası öğrenci çalışmasıdır. Bazı metotlar eksik."
+    },
+    {
+      "id": "b24-quiz02",
+      "title": "B24 · Quiz 02 · CPU ve GPU üretim hatları",
+      "term": "B24",
+      "exam": "quiz",
+      "file": "exams/archive/b24/quiz02.pdf",
+      "solutionFile": "exams/archive/b24/Quiz02_20220808005.java",
+      "note": "Java dosyası öğrenci çalışmasıdır."
+    }
+  ],
+  "questions": [
+    {
+      "id": "uml-a1",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "topics": [
+        "uml"
+      ],
+      "ref": "Alıştırma · CSE 102L · Lab 02 · Rectangle",
+      "stem": "Rectangle sınıfının kurucu bildirimi hangisidir?",
+      "options": [
+        "void Rectangle()",
+        "Rectangle(double l, double w)",
+        "double Rectangle()"
+      ],
+      "answer": 1,
+      "why": "Kurucu sınıfın adını taşır ve dönüş türü almaz."
+    },
+    {
+      "id": "uml-a2",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "topics": [
+        "uml"
+      ],
+      "ref": "Alıştırma · CSE 102L · Lab 02 · Rectangle",
+      "stem": "Kenarları 3 ve 7 olan Rectangle için getPerimeter() ne döndürür?",
+      "options": [
+        "10",
+        "21",
+        "20"
+      ],
+      "answer": 2,
+      "why": "Çevre iki kenarın toplamının iki katıdır."
+    },
+    {
+      "id": "araclar-a1",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "topics": [
+        "araclar"
+      ],
+      "ref": "Alıştırma · CSE 102L · Lab 06 · Vehicle",
+      "stem": "Lab 06’da Diesel türü hangi iki sözleşmeyi devralır?",
+      "options": [
+        "Combustion ve Rentable",
+        "Electric ve Rentable",
+        "Aircraft ve Ship"
+      ],
+      "answer": 0,
+      "why": "Diesel iki arayüzü extends ile genişletir."
+    },
+    {
+      "id": "araclar-a2",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "topics": [
+        "araclar"
+      ],
+      "ref": "Alıştırma · CSE 102L · Lab 06 · Vehicle",
+      "stem": "Vehicle v bir gemiyi gösteriyor. Gemi startEngine() metodunu ezmişse v.startEngine() hangi gövdeyi çalıştırır?",
+      "options": [
+        "İlk tanımlananı",
+        "Geminin gövdesini",
+        "İki gövdeyi otomatik olarak"
+      ],
+      "answer": 1,
+      "why": "Ezilen örnek metodunun seçimi nesnenin çalışma zamanı türüne bağlıdır."
+    },
+    {
+      "id": "istisnalar-a1",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "topics": [
+        "istisnalar"
+      ],
+      "ref": "Alıştırma · CSE 102L · HW 05 · Party",
+      "stem": "HW 05’te PartyLimitReachedException doğrudan Exception sınıfını genişletiyor. Yakalanmadan çağırana aktarılırsa ne gerekir?",
+      "options": [
+        "finally bloğu",
+        "static alan",
+        "throws bildirimi"
+      ],
+      "answer": 2,
+      "why": "Derleyici denetlenen istisna için yakalama veya bildirim ister."
+    },
+    {
+      "id": "istisnalar-a2",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "topics": [
+        "istisnalar"
+      ],
+      "ref": "Alıştırma · CSE 102L · HW 05 · Party",
+      "stem": "Hâlihazırda bir gruptaki karakter joinParty çağırırsa föye göre hangi hata oluşur?",
+      "options": [
+        "AlreadyInPartyException",
+        "ItemNotFoundException",
+        "IndexOutOfBoundsException"
+      ],
+      "answer": 0,
+      "why": "Gruba kayıtlı olma koşulu ekleme girişiminden önce sınanır."
+    },
+    {
+      "id": "ozyineleme-a1",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "topics": [
+        "ozyineleme"
+      ],
+      "ref": "Alıştırma · CSE 102L · Liang · Bölüm 18",
+      "stem": "Faktöriyel yardımcısı i=5 ile çağrıldığında 1’den 4’e kadar çarpım tamamlanmıştır. Birikmiş değer kaçtır?",
+      "options": [
+        "120",
+        "24",
+        "10"
+      ],
+      "answer": 1,
+      "why": "5 henüz işlenmedi. 1×2×3×4 = 24."
+    },
+    {
+      "id": "ozyineleme-a2",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "topics": [
+        "ozyineleme"
+      ],
+      "ref": "Alıştırma · CSE 102L · Liang · Bölüm 18",
+      "stem": "i ≤ n iken kendini aynı n ve i ile çağıran metotta hangi sorun vardır?",
+      "options": [
+        "Durma koşuluna yaklaşmaz",
+        "Her zaman 1 döner",
+        "İlk çağrı derlenmez"
+      ],
+      "answer": 0,
+      "why": "Sayaç değişmezse aynı dal çağrı yığını dolana kadar tekrarlanır."
+    },
+    {
+      "id": "generics-a1",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "topics": [
+        "generics"
+      ],
+      "ref": "Alıştırma · CSE 102L · Lab 09 · Generics",
+      "stem": "IInventory<T extends Countable> için hangi tür argümanı geçerlidir?",
+      "options": [
+        "String",
+        "Integer",
+        "Countable uygulayan Crate"
+      ],
+      "answer": 2,
+      "why": "Crate üst sınırı sağlar."
+    },
+    {
+      "id": "generics-a2",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "topics": [
+        "generics"
+      ],
+      "ref": "Alıştırma · CSE 102L · Lab 09 · Generics",
+      "stem": "Countable kutuların içindeki adetler 2, 0 ve 4. getItemCount sonuçlarının toplamı nedir?",
+      "options": [
+        "3",
+        "6",
+        "4"
+      ],
+      "answer": 1,
+      "why": "Boş kutu toplamı değiştirmez. Diğer ikisi 2 ve 4 ekler."
+    },
+    {
+      "id": "koleksiyonlar-a1",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "topics": [
+        "koleksiyonlar"
+      ],
+      "ref": "Alıştırma · CSE 102L · Quiz 02 · Üretim hattı",
+      "stem": "FIFO kuyruğuna K ve L ekleniyor. Bir çıkarma ve M eklemesinden sonra başta ne var?",
+      "options": [
+        "K",
+        "L",
+        "M"
+      ],
+      "answer": 1,
+      "why": "K çıkar, L başta kalır ve M sona gelir."
+    },
+    {
+      "id": "koleksiyonlar-a2",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "topics": [
+        "koleksiyonlar"
+      ],
+      "ref": "Alıştırma · CSE 102L · Quiz 02 · Üretim hattı",
+      "stem": "Altı öğeli ArrayList baştan tek tek boşaltılıyor. Toplam kaç öğe kaydırılır?",
+      "options": [
+        "6",
+        "12",
+        "15"
+      ],
+      "answer": 2,
+      "why": "5+4+3+2+1 = 15."
+    },
+    {
+      "id": "kelime-sayimi-a1",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "topics": [
+        "kelime-sayimi"
+      ],
+      "ref": "Alıştırma · CSE 102L · Lab 11 · Word Frequency Counter",
+      "stem": "TreeMap<String,Integer> doğal sırayla hangi ölçüte göre dolaşılır?",
+      "options": [
+        "Kelime anahtarına",
+        "Eklenme zamanına",
+        "Frekansa"
+      ],
+      "answer": 0,
+      "why": "Doğal sıra anahtarların String karşılaştırmasıyla belirlenir."
+    },
+    {
+      "id": "kelime-sayimi-a2",
+      "type": "mcq",
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "topics": [
+        "kelime-sayimi"
+      ],
+      "ref": "Alıştırma · CSE 102L · Lab 11 · Word Frequency Counter",
+      "stem": "Ters haritada 5 → {a}, 3 → {b,c}, 1 → {d,e} var. Tam iki üyeli en yüksek frekanslı küme hangisi?",
+      "options": [
+        "{a}",
+        "{d,e}",
+        "{b,c}"
+      ],
+      "answer": 2,
+      "why": "5 elenir, 3 ilk uygun anahtardır."
+    },
+    {
+      "id": "b24-quiz01",
+      "type": "open",
+      "exam": "quiz",
+      "lang": "tr",
+      "group": "quiz",
+      "topics": [
+        "araclar",
+        "istisnalar",
+        "koleksiyonlar"
+      ],
+      "label": "B24 · Quiz 01 · Alışveriş sepeti ve ödeme",
+      "ref": "B24 · Quiz 01 · Alışveriş sepeti ve ödeme · s. 1–5",
+      "paper": "exams/archive/b24/quiz01.pdf#page=1",
+      "summary": "Alışveriş sepeti ve ödeme",
+      "stem": "Tek bir Java dosyasında fiyata göre artan sıralanabilen Item, ödeme için PaymentMethod ve boyama için Colorable arayüzlerini tanımlayın. Soyut Product negatif fiyatı InvalidPriceException ile reddetsin. Tax ve Discount bir Item alıp verilen yüzdeyle fiyatı artırsın veya azaltsın. Customer boş bir ArrayList ile başlasın. Ürün eklerken Colorable ürünlere %8 indirim, fiyatı 500’ü aşanlara %20 ek vergi ve her ürüne %12 vergi uygulayın. Ürün silme, artan fiyata göre fiyat ve ad gösterme, seçilen yöntemle satın alma işlemlerini yazın. CreditCard kart numarasının 16, CVV’nin 3 basamaklı olduğunu denetlesin ve her ürüne %4 vergi uygulasın. PayPal her ürüne %6 indirim uygulasın. Ödemede toplamı hesaplayın, sepeti temizleyin ve tutarı, yöntem adını ve kullanıcı veya kart sahibi adını gösterin. CreditCardException denetlenen, InvalidPriceException denetlenmeyen bir istisna olsun. Metot imzaları ve hata iletileri için föyü kullanın.",
+      "note": "Özgün görevin Türkçe özeti. Tam koşullar PDF’de, s. 1–5."
+    },
+    {
+      "id": "b24-quiz02",
+      "type": "open",
+      "exam": "quiz",
+      "lang": "tr",
+      "group": "quiz",
+      "topics": [
+        "generics",
+        "koleksiyonlar",
+        "kelime-sayimi"
+      ],
+      "label": "B24 · Quiz 02 · CPU ve GPU üretim hatları",
+      "ref": "B24 · Quiz 02 · CPU ve GPU üretim hatları · s. 1–2",
+      "paper": "exams/archive/b24/quiz02.pdf#page=1",
+      "summary": "CPU ve GPU üretim hatları",
+      "stem": "Model adı ve başlangıç dayanıklılığı olan CPU ve GPU ürünleri için iki üretim hattı tasarlayın. CPU frekansını, GPU bellek boyutunu ve kalite puanını tutun. Şimdilik yalnızca GPU test edilebilsin. Ad etiketleriyle ayırt edilen çalışanlardan başmühendis kendi hattının mühendislerini işe alıp çıkarabilsin. Mühendisler deneyimlerine göre dayanıklılığı artırsın. Model tablolarından siparişin özelliklerini ve hattını belirleyin. Kalite uzmanı modele göre güncellenebilir dayanıklılık hedefleriyle bekleyen test edilebilir ürünü puanlasın. Eşik altındaki ürünü sipariş kuyruğuna, geçen ürünü model adıyla birlikte depoya gönderin. Ürün → model eşlemesini model → ürün koleksiyonu biçiminde tersine çevirin ve en fazla ürün bulunan modeli belirleyin. Sınıf ve metot tasarımını siz yapın.",
+      "note": "Özgün görevin Türkçe özeti. Tam koşullar PDF’de, s. 1–2."
+    }
+  ]
+}

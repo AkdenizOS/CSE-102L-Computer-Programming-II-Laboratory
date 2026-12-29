@@ -1,0 +1,226 @@
+{
+  "version": 2,
+  "code": "CSE 102L",
+  "slug": "cse-102l",
+  "repo": "CSE-102L-Computer-Programming-II-Laboratory",
+  "title": "Computer Programming II Laboratory",
+  "program": "cse",
+  "year": 1,
+  "lead": "Java laboratuvarında UML’den sınıf tasarımına, özyinelemeden koleksiyonlara ilerle. Çalışan örneklerle tahminlerini sına.",
+  "start": {
+    "title": "UML ile başla",
+    "page": "?konu=uml"
+  },
+  "questions": "exams/questions.json",
+  "parts": [
+    {
+      "title": "Vize · Java ile nesne tasarımı ve özyineleme",
+      "exam": "vize",
+      "items": [
+        {
+          "kind": "lesson",
+          "slug": "uml",
+          "title": "UML’den Java sınıfına",
+          "file": "lessons/uml.html",
+          "min": 10,
+          "desc": "Bir dikdörtgenin kenarlarını kim değiştirebilir? Lab 02’deki Rectangle sınıfını kurup alan hesabını sınayalım."
+        },
+        {
+          "kind": "lesson",
+          "slug": "araclar",
+          "title": "Kalıtım ve arayüzler",
+          "file": "lessons/araclar.html",
+          "min": 10,
+          "desc": "Galerideki araçların hepsi çalışır, yalnızca bazıları şarj olur. Bu ayrımı Java türlerinde gösterelim."
+        },
+        {
+          "kind": "lesson",
+          "slug": "istisnalar",
+          "title": "İstisnalar ve tutarlı durum",
+          "file": "lessons/istisnalar.html",
+          "min": 10,
+          "desc": "Sekiz kişilik gruba dokuzuncu karakter katılmak istiyor. Ekleme başarısız olduğunda karakterin alanları ne göstermeli?"
+        },
+        {
+          "kind": "lesson",
+          "slug": "ozyineleme",
+          "title": "Özyineleme ve faktöriyel",
+          "file": "lessons/ozyineleme.html",
+          "min": 10,
+          "desc": "4! hesabında her çağrıya iki bilgi taşı. Sıradaki çarpan kaç, şu ana kadarki çarpım ne?"
+        },
+        {
+          "kind": "lesson",
+          "slug": "generics",
+          "title": "Tür sınırlarıyla envanter",
+          "file": "lessons/generics.html",
+          "min": 10,
+          "desc": "Bir rafta kaç kutu var, kutuların içinde kaç ürün var? Lab 09’da bu iki soruyu farklı metotlar yanıtlar."
+        }
+      ]
+    },
+    {
+      "title": "Final · Koleksiyonlar ve işlem maliyeti",
+      "exam": "final",
+      "items": [
+        {
+          "kind": "lesson",
+          "slug": "koleksiyonlar",
+          "title": "Liste, yığın ve kuyruk",
+          "file": "lessons/koleksiyonlar.html",
+          "min": 10,
+          "desc": "Aynı iki siparişi farklı uçlardan çıkar. Lab 10’daki veri yapılarını Quiz 02’nin üretim hattına uygula."
+        },
+        {
+          "kind": "lesson",
+          "slug": "kelime-sayimi",
+          "title": "TreeMap ile kelime sayımı",
+          "file": "lessons/kelime-sayimi.html",
+          "min": 10,
+          "desc": "Lab 11’de bir metni önce kelimeden sayıya, sonra sayıdan kelime kümesine dönüştür. Eşit frekanstaki kelimeleri kaybetme."
+        }
+      ]
+    },
+    {
+      "title": "Çalışma kaynakları",
+      "items": [
+        {
+          "kind": "questions",
+          "title": "Soru bankası ve quizler"
+        },
+        {
+          "kind": "note",
+          "title": "Ders bilgileri ve haftalık plan",
+          "file": "course-info.md"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "group": "Ders",
+      "title": "Ders bilgi formu",
+      "file": "resources/course-outline.pdf"
+    },
+    {
+      "group": "Kitap",
+      "title": "Liang · Introduction to Java Programming, 10. baskı",
+      "file": "resources/books/introduction-to-java-programming.pdf"
+    },
+    {
+      "group": "Kod",
+      "title": "Kitap alıştırmaları",
+      "file": "resources/code/intro-to-java-programming/README.md"
+    }
+  ],
+  "assignments": [
+    {
+      "title": "2025 · Görev 01",
+      "file": "assignments/2025/assignment-01.pdf"
+    },
+    {
+      "title": "2025 · Görev 02",
+      "file": "assignments/2025/assignment-02.pdf"
+    },
+    {
+      "title": "Ödev 01",
+      "file": "assignments/homework/hw01/task.pdf"
+    },
+    {
+      "title": "Ödev 02",
+      "file": "assignments/homework/hw02/task.pdf"
+    },
+    {
+      "title": "Ödev 03",
+      "file": "assignments/homework/hw03/task.pdf"
+    },
+    {
+      "title": "Ödev 04",
+      "file": "assignments/homework/hw04/task.pdf"
+    },
+    {
+      "title": "Ödev 05",
+      "file": "assignments/homework/hw05/task.pdf"
+    },
+    {
+      "title": "Ödev 06",
+      "file": "assignments/homework/hw06/task.pdf"
+    },
+    {
+      "title": "Ödev 07 · Öğrenci kodu",
+      "file": "assignments/homework/hw07/HW07_20220808005.java"
+    },
+    {
+      "title": "Ödev 08",
+      "file": "assignments/homework/hw08/task.pdf"
+    },
+    {
+      "title": "2023 · Lab 01",
+      "file": "assignments/labs/2023/lab-01/task.pdf"
+    },
+    {
+      "title": "2023 · Lab 02",
+      "file": "assignments/labs/2023/lab-02/task.pdf"
+    },
+    {
+      "title": "2023 · Lab 03",
+      "file": "assignments/labs/2023/lab-03/task.pdf"
+    },
+    {
+      "title": "2023 · Lab 05",
+      "file": "assignments/labs/2023/lab-05/task.pdf"
+    },
+    {
+      "title": "2023 · Lab 06",
+      "file": "assignments/labs/2023/lab-06/task.pdf"
+    },
+    {
+      "title": "2023 · Lab 09",
+      "file": "assignments/labs/2023/lab-09/task.pdf"
+    },
+    {
+      "title": "2023 · Lab 10 · Öğrenci kodu",
+      "file": "assignments/labs/2023/lab-10/Lab10_20220808005.java"
+    },
+    {
+      "title": "2023 · Lab 11",
+      "file": "assignments/labs/2023/lab-11/task.pdf"
+    },
+    {
+      "title": "2026 · Lab 01",
+      "file": "assignments/labs/2026/lab-01/task.pdf"
+    },
+    {
+      "title": "2026 · Lab 02",
+      "file": "assignments/labs/2026/lab-02/task.pdf"
+    },
+    {
+      "title": "2026 · Lab 02 ek çalışma",
+      "file": "assignments/labs/2026/lab-02-extra/instructions.txt"
+    },
+    {
+      "title": "2026 · Lab 03",
+      "file": "assignments/labs/2026/lab-03/task.pdf"
+    },
+    {
+      "title": "2026 · Lab 03 ek çalışma",
+      "file": "assignments/labs/2026/lab-03-extra/instructions.txt"
+    },
+    {
+      "title": "2026 · Lab 04",
+      "file": "assignments/labs/2026/lab-04/task.pdf"
+    },
+    {
+      "title": "2026 · Lab 04 ek çalışma",
+      "file": "assignments/labs/2026/lab-04-extra/instructions.txt"
+    },
+    {
+      "title": "2026 · Lab 05",
+      "file": "assignments/labs/2026/lab-05/task.pdf"
+    },
+    {
+      "title": "2026 · Lab 06",
+      "file": "assignments/labs/2026/lab-06/task.pdf"
+    }
+  ]
+}

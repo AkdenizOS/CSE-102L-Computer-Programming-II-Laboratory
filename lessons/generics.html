@@ -1,0 +1,39 @@
+<header class="lesson-head">
+  <span class="chip chip--vize">Vize</span>
+  <a href="../assignments/labs/2023/lab-09/task.pdf">Lab 09 · Generics</a> · <a href="../resources/course-outline.pdf">Ders planı</a>
+  <h1>Tür sınırlarıyla envanter</h1>
+  <p class="lead">Bir rafta kaç kutu var, kutuların içinde kaç ürün var? Lab 09’da bu iki soruyu farklı metotlar yanıtlar.</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="sinir" data-min="3">
+  <h2>T hakkında ne biliyoruz?</h2>
+  <p>Envanterdeki her nesnenin kendi ürün sayısını verebilmesini istiyoruz. Serbest bir T tür parametresi bu güvenceyi sağlamaz.</p>
+  <div class="box box--intuition">Countable arayüzü getItemCount() metodunu sunar. Üst sınır (upper bound) bu metodu derleme anında görünür kılar.</div>
+  <div class="box box--rule">IInventory&lt;T extends Countable&gt; bildiriminde arayüz için de extends yazılır. Somut bir sınıf arayüzü implements ile üstlenir.</div>
+  <div class="quiz" id="generics-q1">
+    <p class="quiz__q">T extends Countable ile T üzerinde hangi metot garanti edilir?</p>
+    <button class="quiz__opt">getPrice()<span class="why">Ürün fiyatı Countable sözleşmesinde yok.</span></button>
+    <button class="quiz__opt" data-correct>getItemCount()<span class="why">Countable bunu bildirir.</span></button>
+  </div>
+</section>
+<section class="lsec" id="toplam" data-min="4">
+  <h2>İki kutunun içini say</h2>
+  <p>İki kutu sırasıyla 3 ve 5 ürün içeriyor. Envanterin getItem metodu, indeksteki nesneyi T olarak döndürür.</p>
+  <div class="box box--example">Kutu sayısı 2, içerik toplamı $3+5=8$. Aşağıdaki metot en az iki kutu olduğunu varsayar.</div>
+  <pre><code>&lt;T extends Countable&gt; int firstTwo(IInventory&lt;T&gt; inv) {
+    return inv.getItem(0).getItemCount()
+         + inv.getItem(1).getItemCount();
+}</code></pre>
+</section>
+<section class="lsec" id="tip" data-min="3">
+  <h2>Sözleşmeyi sınıf adından ayır</h2>
+  <p>Box sınıfı Countable uyguluyorsa IInventory&lt;Box&gt; içine Box eklenebilir. Countable uygulayan başka bir sınıfın nesnesini de ekleyebilir misin?</p>
+  <div class="box box--trap">Üst sınır, T seçilirken kullanılır. T bir kez Box seçilince add metodu Box veya alt türünü bekler.</div>
+  <p>Bağımsız iki sınıf için ortak bir envanter gerekiyorsa T olarak Countable seçilebilir. Bu kez getItem sonucunda yalnızca ortak sözleşmeye güvenebilirsin.</p>
+  <div class="quiz" id="generics-q2">
+    <p class="quiz__q">Box, Countable uyguluyor. <code>IInventory&lt;Box&gt; inv</code> için <code>inv.getItem(0)</code> ifadesinin sonuç türü nedir?</p>
+    <button class="quiz__opt" data-correct>Box<span class="why">T yerine Box yazılır.</span></button>
+    <button class="quiz__opt">int<span class="why">Sayı için dönen nesnede getItemCount çağrılır.</span></button>
+  </div>
+</section>
+</article>

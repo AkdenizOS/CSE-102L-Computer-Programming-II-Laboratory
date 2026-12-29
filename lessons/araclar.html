@@ -1,0 +1,42 @@
+<header class="lesson-head">
+  <span class="chip chip--vize">Vize</span>
+  <a href="../assignments/labs/2023/lab-06/task.pdf">Lab 06 · Vehicle</a> · <a href="../resources/course-outline.pdf">Ders planı</a>
+  <h1>Kalıtım ve arayüzler</h1>
+  <p class="lead">Galerideki araçların hepsi çalışır, yalnızca bazıları şarj olur. Bu ayrımı Java türlerinde gösterelim.</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="soyut" data-min="3">
+  <h2>Ortak bilgiyi nereye koymalı?</h2>
+  <p>Lab 06’da otomobil ve geminin modeli ve yılı var. Motoru nasıl çalıştıracaklarına alt sınıflar karar verir.</p>
+  <div class="box box--intuition">Kalıtım (inheritance) ortak durumu taşır. Soyut sınıf (abstract class) kurucu içerebilir, doğrudan örneklenemez.</div>
+  <div class="box box--rule">Vehicle içinde model ve yılı sakla. Soyut startEngine() metodunun gövdesini somut alt sınıfa bırak.</div>
+  <div class="quiz" id="araclar-q1">
+    <p class="quiz__q">Soyut Vehicle sınıfının kurucusu ne zaman çalışabilir?</p>
+    <button class="quiz__opt" data-correct>Alt sınıf oluşturulurken<span class="why">super çağrısıyla üst sınıfın durumu kurulur.</span></button>
+    <button class="quiz__opt">Hiçbir zaman<span class="why">Soyut sınıfın da başlatılacak alanları olabilir.</span></button>
+  </div>
+</section>
+<section class="lsec" id="cagri" data-min="4">
+  <h2>Çağrıyı hangi tür belirler?</h2>
+  <p>Somut bir elektrikli araç nesnesini park metoduna ver. Parametrenin türü Vehicle olsa da çalışan gövde nesnenin ezdiği (override) metottur.</p>
+  <div class="box box--example">Bu seçime dinamik bağlama (dynamic dispatch) denir. Aynı çağrı gemi ve otomobil için farklı davranabilir.</div>
+  <pre><code>void park(Vehicle v) {
+    v.startEngine();
+    if (v instanceof Electric) {
+        ((Electric) v).chargeBattery();
+    }
+}</code></pre>
+</section>
+<section class="lsec" id="yetki" data-min="3">
+  <h2>Bir yeteneği sınamak</h2>
+  <p>Electric arayüzü (interface) şarjı, Rentable kiralamayı tanımlar. Diesel ise Combustion ve Rentable arayüzlerini genişletir.</p>
+  <div class="box box--trap">Vehicle türündeki değişken üzerinde doğrudan chargeBattery() çağrısı derlenmez. Derleyici önce bildirilen türdeki metotları arar.</div>
+  <p>Park metoduna Electric uygulamayan bir araç ver. Motor çalışır ve koşul bloğu atlanır. Üç araçtan yalnızca biri Electric uyguluyorsa $3$ motor çağrısına karşılık $1$ şarj çağrısı görmelisin.</p>
+  <div class="quiz" id="araclar-q2">
+    <p class="quiz__q">Electric uygulamayan bir Vehicle için instanceof Electric sonucu nedir?</p>
+    <button class="quiz__opt">true<span class="why">Motoru olması şarj edilebilir olduğunu göstermez.</span></button>
+    <button class="quiz__opt" data-correct>false<span class="why">Nesne bu arayüzü sağlamaz.</span></button>
+  </div>
+  <div data-exam-ref="b24-quiz01"></div>
+</section>
+</article>

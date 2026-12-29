@@ -1,0 +1,40 @@
+<header class="lesson-head">
+  <span class="chip chip--vize">Vize</span>
+  <a href="../assignments/labs/2023/lab-02/task.pdf">Lab 02 · Rectangle</a> · <a href="../resources/course-outline.pdf">Ders planı</a>
+  <h1>UML’den Java sınıfına</h1>
+  <p class="lead">Bir dikdörtgenin kenarlarını kim değiştirebilir? Lab 02’deki Rectangle sınıfını kurup alan hesabını sınayalım.</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="alan" data-min="3">
+  <h2>Diyagramdaki eksi ne söyler?</h2>
+  <p>Föyde <code>- length: double</code> ve <code>+ getArea(): double</code> yan yana. İkinci satırdaki parantez bir metodu işaretler.</p>
+  <div class="box box--intuition">Bir kenar nesnenin sakladığı bilgidir (field). Alan ise iki kenardan hesaplanabilen bir sonuçtur.</div>
+  <div class="box box--rule">UML’de eksi özel erişimi (private), artı herkese açık erişimi (public) gösterir. İki noktadan sonra alanın veya dönüş değerinin türünü oku.</div>
+  <div class="quiz" id="uml-q1">
+    <p class="quiz__q">UML’de −width: double nasıl yazılır?</p>
+    <button class="quiz__opt">public double width;<span class="why">Public için artı kullanılır.</span></button>
+    <button class="quiz__opt" data-correct>private double width;<span class="why">Eksi, alanın private olduğunu belirtir.</span></button>
+  </div>
+</section>
+<section class="lsec" id="kurucu" data-min="4">
+  <h2>Kenarları doğrula</h2>
+  <p>Kurucu (constructor) ilk değerleri atar. Hem kurucu hem değiştirici (setter) aynı pozitiflik koşulunu uygulasın. Aşağıdaki örnekte geçersiz değeri istisnayla reddediyoruz.</p>
+  <div class="box box--example">Uzunluk 4 ve genişlik 3 ise $A=4·3=12$. Uzunluğu 5 yapınca alanı yeniden hesapla.</div>
+  <pre><code>private double length;
+public void setLength(double length) {
+    if (!(length &gt; 0)) throw new IllegalArgumentException();
+    this.length = length;
+}</code></pre>
+</section>
+<section class="lsec" id="sinir" data-min="3">
+  <h2>Bir nesneyi iki adla izle</h2>
+  <p><code>Rectangle b = a;</code> satırından sonra <code>b.setLength(5)</code> çağrılıyor. Genişlik 3 ise <code>a.getArea()</code> ne verir?</p>
+  <div class="box box--trap">Atama yalnızca referansı (reference) kopyalar. İki değişken de aynı nesneyi gösterir.</div>
+  <p>Önce 15 sonucunu doğrula. Ardından uzunluğu sıfır yapmayı dene. Örnekteki istisna yakalandığında son geçerli alan hâlâ 15 olmalı.</p>
+  <div class="quiz" id="uml-q2">
+    <p class="quiz__q">Aynı 2×3 dikdörtgene bağlı a ve b için b genişliği 4 yaparsa a’nın alanı kaçtır?</p>
+    <button class="quiz__opt" data-correct>8<span class="why">Tek nesnede 2×4 hesaplanır.</span></button>
+    <button class="quiz__opt">6<span class="why">Bu sonuç bağımsız bir kopya gerektirir.</span></button>
+  </div>
+</section>
+</article>

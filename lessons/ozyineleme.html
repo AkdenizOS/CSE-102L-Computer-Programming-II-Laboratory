@@ -1,0 +1,58 @@
+<header class="lesson-head">
+  <span class="chip chip--vize">Vize</span>
+  <a href="../resources/books/introduction-to-java-programming.pdf">Liang · Bölüm 18</a> · <a href="../resources/course-outline.pdf">Ders planı</a>
+  <h1>Özyineleme ve faktöriyel</h1>
+  <p class="lead">4! hesabında her çağrıya iki bilgi taşı. Sıradaki çarpan kaç, şu ana kadarki çarpım ne?</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="baslangic" data-min="3">
+  <h2>Çarpım neden 1 ile başlar?</h2>
+  <p><a href="../resources/code/intro-to-java-programming/ch_18/Exercise18_01.java">Alıştırma 18.1</a> büyük faktöriyelleri BigInteger ile hesaplar. Yardımcı metoda hedef n, sayaç i ve birikmiş sonuç (accumulator) verilir.</p>
+  <div class="box box--intuition">Henüz hiçbir sayı işlenmediyse boş çarpım 1’dir. Bu seçim $0!=1$ durumunu da kapsar.</div>
+  <div class="box box--rule">Her çağrı başında sonuç $(i-1)!$ değeridir. Bu değişmezi (invariant) korumak için i ile çarp ve sayacı bir artır.</div>
+  <div class="quiz" id="ozyineleme-q1">
+    <p class="quiz__q">0! hesabında i=1 ile başlandığında kaç çarpma yapılır?</p>
+    <button class="quiz__opt" data-correct>0<span class="why">1 zaten 0’dan büyük.</span></button>
+    <button class="quiz__opt">1<span class="why">Durma kontrolü çarpmadan önce gelir.</span></button>
+  </div>
+</section>
+<section class="lsec" id="iz" data-min="4">
+  <h2>4! için çağrıları izle</h2>
+  <p>Özyineleme (recursion) sırasında hedef 4 sabit kalır. Sayaç 3 iken sonuçta hangi çarpanlar vardır?</p>
+  <div class="box box--example">Yalnızca 1 ve 2 işlendi. Şimdi 3 ile çarpılınca sonraki çağrıya 6 gider.</div>
+  <pre><code>if (i &gt; n) return result;
+return factorial(n, i + 1,
+    result.multiply(BigInteger.valueOf(i)));</code></pre>
+  <div id="ozyineleme-iz"></div>
+</section>
+<section class="lsec" id="dur" data-min="3">
+  <h2>Son çağrıyı da say</h2>
+  <p>Negatif olmayan n için sayaç 1’den n+1’e gelir. Durma koşulu (base case) sağlandığında bir daha çarpma yapılmaz.</p>
+  <div class="box box--trap">i eşittir n iken durursan son çarpanı atlarsın. 4 için sonuç 24 yerine 6 olur.</div>
+  <p>Yardımcı metot $n+1$ kez çağrılır. BigInteger taşmayı önler ama çağrı yığını (call stack) yine büyür. Büyük n için aynı çarpımı bir döngüyle de kurabilirsin.</p>
+  <div class="quiz" id="ozyineleme-q2">
+    <p class="quiz__q">i=1 ile başlayan ve i &gt; 3 iken duran yardımcı metot kaç kez çağrılır?</p>
+    <button class="quiz__opt">3<span class="why">Üç çarpma var, bir de dönüş çağrısı var.</span></button>
+    <button class="quiz__opt" data-correct>4<span class="why">1, 2, 3 ve durma çağrısı 4.</span></button>
+  </div>
+</section>
+</article>
+<script>
+(() => {
+  const frames = [];
+  function factorial(n, i, result) {
+    frames.push({state: "i = " + i + " · çarpım = " + result,
+      caption: i > n ? "Dur ve sonucu döndür." : "Sıradaki çarpan " + i + "."});
+    return i > n ? result : factorial(n, i + 1, result * i);
+  }
+  factorial(4, 1, 1);
+  Lab.stepper(document.getElementById("ozyineleme-iz"), {
+    title: "4! için çağrıları izle",
+    frames,
+    render(frame, index, stage) {
+      stage.style.color = "var(--accent)";
+      stage.textContent = frame.state;
+    }
+  });
+})();
+</script>
